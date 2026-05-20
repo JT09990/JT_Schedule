@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Superhuman OS">
+<meta name="theme-color" content="#09090F" id="meta-theme">
+<meta name="description" content="Your 24-hour superhuman blueprint — every block backed by biology.">
+<title>Superhuman Daily OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237B73F5'/><text x='50' y='72' text-anchor='middle' font-size='62' font-family='Georgia,serif' fill='white' font-weight='bold'>S</text></svg>">
+<style>
+/* ── THEME TOKENS ─────────────────────────────────── */
+:root,[data-theme="dark"]{
+  --bg:#09090F;--surface:#111120;--surface-2:#191928;
+  --border:rgba(255,255,255,0.07);--border-2:rgba(255,255,255,0.12);
+  --text:#EDE9FF;--text-2:#9490C8;--text-3:#5E5A82;
+  --hero-bg:#0D0B1E;--hero-text:#FBF9FF;
+  --tab-active:#8880F8;--tab-inactive:#6460A0;
+  --c-phys:#8880F8;--c-mind:#30D09A;--c-learn:#5AAAF0;
+  --c-fin:#F0B040;--c-nutr:#90DC48;--c-dog:#F078A0;
+  --c-ent:#F08050;--c-free:#A8A0B8;
+  --tag-p-bg:rgba(136,128,248,0.18);--tag-p::#C8C4FF;
+  --tag-t-bg:rgba(48,208,154,0.18);--tag-t:#80EACC;
+  --tag-b-bg:rgba(90,170,240,0.18);--tag-b:#90C8F8;
+  --tag-a-bg:rgba(240,176,64,0.18);--tag-a:#F8D090;
+  --tag-g-bg:rgba(144,220,72,0.18);--tag-g:#B8E878;
+  --tag-pk-bg:rgba(240,120,160,0.18);--tag-pk:#F8A8C8;
+  --tag-r-bg:rgba(240,128,80,0.18);--tag-r:#F8B898;
+  --tag-gr-bg:rgba(168,160,184,0.18);--tag-gr:#C8C4D8;
+  --shadow:0 1px 3px rgba(0,0,0,0.4);
+  --card-glow:0 0 0 1px rgba(136,128,248,0.1);
+}
+[data-theme="light"]{
+  --bg:#F4F3FF;--surface:#FFFFFF;--surface-2:#EDEEFF;
+  --border:rgba(0,0,0,0.08);--border-2:rgba(0,0,0,0.14);
+  --text:#0E0E24;--text-2:#5858A0;--text-3:#9898C0;
+  --hero-bg:#0D0B1E;--hero-text:#FBF9FF;
+  --tab-active:#534AB7;--tab-inactive:#8884C0;
+  --c-phys:#534AB7;--c-mind:#0F6E56;--c-learn:#185FA5;
+  --c-fin:#BA7517;--c-nutr:#639922;--c-dog:#993556;
+  --c-ent:#D85A30;--c-free:#888780;
+  --tag-p-bg:#EEEDFE;--tag-p:#3C3489;
+  --tag-t-bg:#E1F5EE;--tag-t:#085041;
+  --tag-b-bg:#E6F1FB;--tag-b:#0C447C;
+  --tag-a-bg:#FAEEDA;--tag-a:#633806;
+  --tag-g-bg:#EAF3DE;--tag-g:#27500A;
+  --tag-pk-bg:#FBEAF0;--tag-pk:#72243E;
+  --tag-r-bg:#FAECE7;--tag-r:#712B13;
+  --tag-gr-bg:#F1EFE8;--tag-gr:#444441;
+  --shadow:0 1px 3px rgba(0,0,0,0.08);
+  --card-glow:none;
+}
+
+/* ── RESET & BASE ─────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;font-size:15px}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  line-height:1.55;
+  transition:background-color 0.35s,color 0.25s;
+  min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+img,svg{display:block}
+
+/* ── THEME TOGGLE ─────────────────────────────────── */
+.theme-btn{
+  position:fixed;top:14px;right:14px;z-index:999;
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--border-2);
+  background:var(--surface-2);
+  cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);
+  transition:transform 0.2s,background 0.3s;
+}
+.theme-btn:active{transform:scale(0.9)}
+
+/* ── INSTALL BUTTON ───────────────────────────────── */
+.install-btn{
+  display:none;position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));
+  right:14px;z-index:999;
+  padding:10px 18px;border-radius:999px;
+  background:var(--c-phys);color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:600;
+  border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(136,128,248,0.4);
+  align-items:center;gap:8px;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.install-btn:active{transform:scale(0.96)}
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero{
+  background:var(--hero-bg);
+  padding:56px 20px 44px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(136,128,248,0.18) 0%,transparent 70%);
+}
+.hero::after{
+  content:'';position:absolute;
+  bottom:-60px;left:160px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(48,208,154,0.1) 0%,transparent 70%);
+}
+.hero-eyebrow{
+  font-size:10px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,0.38);margin-bottom:12px;
+}
+.hero-title{
+  font-family:'Bricolage Grotesque',Georgia,serif;
+  font-size:clamp(36px,8vw,56px);line-height:1.0;
+  color:var(--hero-text);margin-bottom:10px;font-weight:800;
+}
+.hero-title em{font-style:italic;color:#A89FF5;font-weight:700}
+.hero-sub{
+  font-size:14px;font-weight:300;
+  color:rgba(255,255,255,0.48);margin-bottom:28px;max-width:480px;line-height:1.6;
+}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:280px}
+.stat-num{
+  font-family:'Bricolage Grotesque',serif;font-size:28px;
+  color:var(--hero-text);font-weight:700;line-height:1;margin-bottom:3px;
+}
+.stat-label{font-size:10px;color:rgba(255,255,255,0.38);letter-spacing:.04em}
+
+/* ── LEGEND ───────────────────────────────────────── */
+.legend-bar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;
+  transition:background 0.3s,border-color 0.3s;
+}
+.leg-title{font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)}
+.leg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ── TABS ─────────────────────────────────────────── */
+.tab-nav{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  position:sticky;top:0;z-index:100;
+  -webkit-overflow-scrolling:touch;
+  transition:background 0.3s;
+}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{
+  padding:13px 20px;font-size:13px;font-weight:600;
+  color:var(--tab-inactive);cursor:pointer;border:none;background:none;
+  border-bottom:2.5px solid transparent;margin-bottom:-1px;
+  white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:color 0.2s,border-color 0.2s;flex-shrink:0;
+}
+.tab-btn.active{color:var(--tab-active);border-bottom-color:var(--tab-active)}
+
+/* ── PAGE CONTENT ─────────────────────────────────── */
+.page-content{max-width:800px;margin:0 auto;padding:20px 14px 80px}
+.day-view{display:none}
+.day-view.visible{display:block}
+
+/* ── SLEEP BAR ────────────────────────────────────── */
+.sleep-bar{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-left:4px solid var(--c-phys);
+  border-radius:10px;padding:10px 14px;
+  margin-bottom:18px;display:flex;align-items:flex-start;gap:10px;
+  transition:background 0.3s,border-color 0.3s;
+}
+.sleep-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.sleep-text{font-size:12px;color:var(--text-2);line-height:1.5}
+.sleep-text strong{color:var(--text);font-weight:600}
+
+/* ── SECTION LABEL ────────────────────────────────── */
+.sec-label{
+  font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text-3);
+  margin:20px 0 8px;padding-left:78px;
+}
+@media(max-width:480px){.sec-label{padding-left:0}}
+
+/* ── TIMELINE ─────────────────────────────────────── */
+.timeline{display:flex;flex-direction:column;gap:3px}
+.block{
+  display:flex;align-items:stretch;
+  border-radius:10px;overflow:hidden;
+  border:1px solid var(--border);background:var(--surface);
+  box-shadow:var(--shadow);
+  transition:background 0.3s,border-color 0.3s,box-shadow 0.2s;
+}
+.block:active{box-shadow:var(--card-glow),var(--shadow)}
+.tc{
+  width:74px;flex-shrink:0;padding:10px 6px;
+  border-right:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.3s;
+}
+.tt{font-size:10px;font-weight:600;color:var(--text-3);text-align:center;line-height:1.4}
+.ab{width:4px;flex-shrink:0}
+.bc{padding:10px 13px;flex:1;min-width:0}
+.bt{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;line-height:1.35}
+.bd{font-size:12px;color:var(--text-2);line-height:1.5;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;line-height:1.6}
+.tag-p{background:var(--tag-p-bg);color:var(--tag-p)}
+.tag-t{background:var(--tag-t-bg);color:var(--tag-t)}
+.tag-b{background:var(--tag-b-bg);color:var(--tag-b)}
+.tag-a{background:var(--tag-a-bg);color:var(--tag-a)}
+.tag-g{background:var(--tag-g-bg);color:var(--tag-g)}
+.tag-pk{background:var(--tag-pk-bg);color:var(--tag-pk)}
+.tag-r{background:var(--tag-r-bg);color:var(--tag-r)}
+.tag-gr{background:var(--tag-gr-bg);color:var(--tag-gr)}
+
+/* ── WORK CALLOUT ─────────────────────────────────── */
+.work-callout{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:12px;padding:14px;margin:4px 0;
+  transition:background 0.3s,border-color 0.3s;
+}
+.work-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.work-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:9px 11px;
+  transition:background 0.3s,border-color 0.3s;
+}
+.wi-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.wi-desc{font-size:11px;color:var(--text-2);line-height:1.45}
+@media(max-width:480px){.work-grid{grid-template-columns:1fr}}
+
+/* ── TRAINING SPLIT ───────────────────────────────── */
+.split-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:4px;margin-bottom:16px;
+}
+.split-day{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:9px 5px;text-align:center;
+  transition:background 0.3s,border-color 0.3s;
+}
+.sday-name{font-size:9px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.sday-type{font-size:10px;font-weight:700;margin-bottom:3px}
+.sday-desc{font-size:9px;color:var(--text-2);line-height:1.35}
+@media(max-width:480px){
+  .split-grid{grid-template-columns:repeat(4,1fr)}
+  .split-day:nth-child(n+5):nth-child(-n+7){display:none}
+}
+
+/* ── STACK CARDS ──────────────────────────────────── */
+.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stack-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:14px;
+  transition:background 0.3s,border-color 0.3s;
+}
+.sc-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px}
+.sc-item{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)}
+.sc-item:last-child{border-bottom:none;padding-bottom:0}
+.sc-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.sc-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.sc-sub{font-size:11px;color:var(--text-2);line-height:1.4}
+@media(max-width:480px){.stack-grid{grid-template-columns:1fr}}
+
+/* ── NUTRITION RULES ──────────────────────────────── */
+.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.rule-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:12px;
+  transition:background 0.3s,border-color 0.3s;
+}
+.rule-icon{font-size:20px;margin-bottom:6px}
+.rule-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.rule-body{font-size:11px;color:var(--text-2);line-height:1.45}
+@media(max-width:480px){.rule-grid{grid-template-columns:1fr 1fr}}
+
+/* ── MAINTENANCE ──────────────────────────────────── */
+.maint-wrap{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:12px;padding:14px;margin-top:12px;
+  transition:background 0.3s,border-color 0.3s;
+}
+.maint-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px}
+.maint-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.maint-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:8px 10px;text-align:center;
+  transition:background 0.3s,border-color 0.3s;
+}
+.maint-day{font-size:11px;font-weight:600;color:var(--text);margin-bottom:2px}
+.maint-task{font-size:10px;color:var(--text-2);line-height:1.4}
+@media(max-width:480px){.maint-grid{grid-template-columns:1fr 1fr}}
+
+/* ── NOTE ─────────────────────────────────────────── */
+.note{
+  border-left:3px solid var(--c-phys);
+  border-radius:0 10px 10px 0;
+  padding:12px 14px;margin-top:20px;
+  font-size:12px;color:var(--text-2);line-height:1.6;
+  background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c-phys);
+  transition:background 0.3s,border-color 0.3s;
+}
+.note strong{color:var(--text);font-weight:600}
+
+/* ── SECTION HEADER ───────────────────────────────── */
+.stack-sec{
+  font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text-3);
+  margin:20px 0 10px;padding-bottom:6px;
+  border-bottom:1px solid var(--border);
+  transition:border-color 0.3s;
+}
+
+/* ── FOOTER ───────────────────────────────────────── */
+footer{
+  text-align:center;padding:20px;
+  font-size:11px;color:var(--text-3);
+  border-top:1px solid var(--border);
+  background:var(--surface);
+  transition:background 0.3s,border-color 0.3s;
+}
+
+/* ── PRINT ────────────────────────────────────────── */
+@media print{
+  .theme-btn,.install-btn,.tab-nav{display:none!important}
+  .day-view{display:block!important;page-break-after:always}
+  .day-view:last-child{page-break-after:auto}
+  body{background:#fff;color:#000}
+  .surface,.surface-2,.block,.work-item,.stack-card,.rule-card,.maint-item{
+    background:#fff!important;border-color:#ddd!important
+  }
+  .bt,.wi-title,.sc-name,.maint-day,.work-title,.stack-sec{color:#000!important}
+  .bd,.wi-desc,.sc-sub,.rule-body,.maint-task,.tt,.text-2,.sleep-text{color:#555!important}
+  .hero{background:#0D0B1E!important}
+  .hero-title,.hero-sub,.hero-eyebrow,.stat-num,.stat-label{color:#fff!important}
+}
+</style>
+</head>
+<body>
+
+<button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme" id="theme-btn">🌙</button>
+<button class="install-btn" id="install-btn" onclick="installApp()">⊕ Install App</button>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Daily Operating System · Built for the 1%</div>
+  <h1 class="hero-title">Your <em>Superhuman</em><br>Blueprint</h1>
+  <p class="hero-sub">Every hour engineered. Every block backed by biology. Your 360° system for becoming extraordinary.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Days designed</div></div>
+    <div class="stat"><div class="stat-num">360°</div><div class="stat-label">Coverage</div></div>
+    <div class="stat"><div class="stat-num">24</div><div class="stat-label">Hours optimised</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">Wasted minutes</div></div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <span class="leg-title">Key</span>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--c-phys)"></div>Physical</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--c-mind)"></div>Mind & Soul</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--c-learn)"></div>Learning</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--c-fin)"></div>Finance</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--c-nutr)"></div>Nutrition</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--c-dog)"></div>Dog Care</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--c-ent)"></div>Entertainment</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--c-free)"></div>Free / Maint / Plan</div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="show('wd',this)">Mon – Fri</button>
+  <button class="tab-btn" onclick="show('sat',this)">Saturday</button>
+  <button class="tab-btn" onclick="show('sun',this)">Sunday</button>
+  <button class="tab-btn" onclick="show('stk',this)">The Stack</button>
+</div>
+
+<!-- ========= PAGE CONTENT ========= -->
+<div class="page-content">
+
+<!-- MON–FRI -->
+<div id="wd" class="day-view visible">
+<div class="sleep-bar">
+  <span class="sleep-icon">🌙</span>
+  <div class="sleep-text"><strong>Sleep Cycle:</strong> 11:30 PM → 5:30 AM · 6 hrs · Room: 18°C, blackout, phone out. Magnesium + Ashwagandha at dinner protect this window.</div>
+</div>
+
+<div class="sec-label">Morning Protocol — 5:30 AM to 8:00 AM</div>
+<div class="timeline">
+
+<div class="block"><div class="tc"><div class="tt">5:30 AM</div></div><div class="ab" style="background:var(--c-phys)"></div><div class="bc">
+  <div class="bt">Wake — feet on floor in 60 seconds</div>
+  <div class="bd">500ml water + pinch Himalayan salt + lemon. Open window. 5 breaths of fresh air. No phone for the first 60 minutes. You decide who you are before the world tries to.</div>
+  <div class="tags"><span class="tag tag-t">Cortisol anchor</span><span class="tag tag-p">First willpower win</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">5:35–<br>5:50</div></div><div class="ab" style="background:var(--c-dog)"></div><div class="bc">
+  <div class="bt">Dog — morning walk + feed</div>
+  <div class="bd">15 min walk. Natural light within 30 min of waking locks your cortisol peak and melatonin rhythm for the entire day. Barefoot on grass when possible. Nasal breathing only.</div>
+  <div class="tags"><span class="tag tag-pk">Dog care</span><span class="tag tag-t">Circadian lock</span><span class="tag tag-p">Grounding</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">5:50–<br>6:30</div></div><div class="ab" style="background:var(--c-phys)"></div><div class="bc">
+  <div class="bt">Training — 40 min (see split tab)</div>
+  <div class="bd">Mon: Push. Tue: Zone 2 cardio. Wed: Pull. Thu: HIIT + core. Fri: Legs. Compound lifts first — CNS is freshest. End with 5 min deep breathing.</div>
+  <div class="tags"><span class="tag tag-p">Testosterone ↑</span><span class="tag tag-t">BDNF ↑</span><span class="tag tag-b">Insulin sensitivity ↑</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">6:30–<br>6:45</div></div><div class="ab" style="background:var(--c-phys)"></div><div class="bc">
+  <div class="bt">Cold shower — 3 min minimum under 15°C</div>
+  <div class="bd">Wim Hof breathing during cold. End always cold — never warm. 3 min generates a norepinephrine spike that lasts 3–4 hours of laser focus. The resistance you feel is the benefit.</div>
+  <div class="tags"><span class="tag tag-p">Norepinephrine ↑300%</span><span class="tag tag-t">Dopamine ↑250%</span><span class="tag tag-b">4 hrs focus</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">6:45–<br>7:05</div></div><div class="ab" style="background:var(--c-mind)"></div><div class="bc">
+  <div class="bt">Meditation + breathwork — 20 min</div>
+  <div class="bd">5 min box breathing (4-4-4-4) activates prefrontal cortex. 15 min focused attention meditation. Consistent practice physically thickens grey matter. Your brain is changing.</div>
+  <div class="tags"><span class="tag tag-t">Cortisol ↓</span><span class="tag tag-b">Focus ↑</span><span class="tag tag-gr">Grey matter ↑</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">7:05–<br>7:25</div></div><div class="ab" style="background:var(--c-nutr)"></div><div class="bc">
+  <div class="bt">Breakfast + morning supplement stack</div>
+  <div class="bd">35–40g protein: 3 eggs + Greek yogurt or protein shake + fruit. With meal: Creatine 5g, D3+K2, Omega-3 2g, Zinc 15mg, Vitamin C 500mg. Pack prepped lunch. Eat slowly, no screens.</div>
+  <div class="tags"><span class="tag tag-g">Protein synthesis</span><span class="tag tag-p">Creatine: strength + brain</span><span class="tag tag-b">D3: hormones + immunity</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">7:25–<br>7:55</div></div><div class="ab" style="background:var(--c-learn)"></div><div class="bc">
+  <div class="bt">Journal (10 min) + Learning (20 min)</div>
+  <div class="bd">Journal: 3 gratitudes, today's #1 priority, one fear to face, what your future self needs from today-you. Read 10–15 pages non-fiction. Underline. Apply. 26 books a year is a serious edge.</div>
+  <div class="tags"><span class="tag tag-b">Neural density ↑</span><span class="tag tag-t">Identity reinforcement</span><span class="tag tag-gr">Signal anchoring</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">7:55–<br>8:00</div></div><div class="ab" style="background:var(--c-free)"></div><div class="bc">
+  <div class="bt">Final prep + commute optimisation</div>
+  <div class="bd">Dog settled, bag packed. Commute = audio learning both ways. 30 min × 2 × 5 days = 5 hrs/week = 260 hrs/year. More than 10 full learning days — completely free.</div>
+  <div class="tags"><span class="tag tag-b">+260 hrs learning/yr</span><span class="tag tag-gr">Zero wasted transit</span></div>
+</div></div>
+
+</div><!-- timeline -->
+
+<div class="sec-label">Work Hours — 8 AM to 8 PM</div>
+<div class="work-callout">
+  <div class="work-title">Operating at work like the top 1%</div>
+  <div class="work-grid">
+    <div class="work-item"><div class="wi-title">Eat the frog — first 90 min</div><div class="wi-desc">Hardest, highest-value task before 10 AM. Willpower peaks in first 90 min. Use it on what matters most, not email.</div></div>
+    <div class="work-item"><div class="wi-title">90-min ultradian blocks</div><div class="wi-desc">Brain works in 90-min cycles. Deep work in 90-min blocks, 10-min break. No task switching mid-block.</div></div>
+    <div class="work-item"><div class="wi-title">Lunch: protein + 20-min walk</div><div class="wi-desc">Prepped meal, away from desk. Post-meal walk blunts the glucose spike that causes the 2 PM crash.</div></div>
+    <div class="work-item"><div class="wi-title">3L water target</div><div class="wi-desc">1–2% dehydration = 20% drop in cognitive performance. Bottle on desk. Green tea over coffee after 1 PM.</div></div>
+    <div class="work-item"><div class="wi-title">One visible win daily</div><div class="wi-desc">Solve a problem others can see. Excellence no one witnesses doesn't compound. Speak up. Take the hard brief.</div></div>
+    <div class="work-item"><div class="wi-title">One intentional connection</div><div class="wi-desc">One meaningful interaction daily: mentor, senior, or peer worth knowing. Relationships are your highest-return asset.</div></div>
+  </div>
+</div>
+
+<div class="sec-label">Evening Protocol — 8 PM to 11:30 PM</div>
+<div class="timeline">
+
+<div class="block"><div class="tc"><div class="tt">8:00–<br>8:30</div></div><div class="ab" style="background:var(--c-dog)"></div><div class="bc">
+  <div class="bt">Dog walk — no phone, full 30 min</div>
+  <div class="bd">Zero phone for the entire walk. Your nervous system needs Non-Sleep Deep Rest (NSDR) to lock in the day's learning. Let thoughts surface and pass. This is cortisol regulation disguised as a dog walk.</div>
+  <div class="tags"><span class="tag tag-pk">Dog care</span><span class="tag tag-t">Cortisol ↓</span><span class="tag tag-gr">NSDR protocol</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">8:30–<br>9:05</div></div><div class="ab" style="background:var(--c-nutr)"></div><div class="bc">
+  <div class="bt">Dinner + evening supplement stack</div>
+  <div class="bd">High protein, colourful vegetables, minimal carbs after 7 PM. With dinner: Magnesium glycinate 400mg + Ashwagandha KSM-66 600mg. These two together cut cortisol by up to 30% and measurably improve deep sleep.</div>
+  <div class="tags"><span class="tag tag-g">Recovery nutrition</span><span class="tag tag-t">Cortisol ↓30%</span><span class="tag tag-p">Deep sleep ↑</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">9:05–<br>9:35</div></div><div class="ab" style="background:var(--c-fin)"></div><div class="bc">
+  <div class="bt">Finance + income work — 30 min</div>
+  <div class="bd">Log every transaction daily. Check investments. Work on your side income project. 30 focused minutes daily = 182 hours per year on your financial freedom. That is not nothing.</div>
+  <div class="tags"><span class="tag tag-a">Net worth tracking</span><span class="tag tag-b">+182 hrs/yr on wealth</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">9:35–<br>10:05</div></div><div class="ab" style="background:var(--c-learn)"></div><div class="bc">
+  <div class="bt">Deliberate skill practice — 30 min</div>
+  <div class="bd">One income-generating skill: code, copywriting, design, sales, investing. Not passive watching — build, create, do. Discomfort during this block is the signal you are actually growing.</div>
+  <div class="tags"><span class="tag tag-b">Deliberate practice</span><span class="tag tag-p">Skill compounding</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">10:05–<br>10:35</div></div><div class="ab" style="background:var(--c-ent)"></div><div class="bc">
+  <div class="bt">Entertainment — 30 min, fully guilt-free</div>
+  <div class="bd">TV, social media, YouTube, calls, networking. Completely earned. This ends at 10:35, not one minute later. Superhuman discipline is about edges, not elimination.</div>
+  <div class="tags"><span class="tag tag-r">Dopamine regulation</span><span class="tag tag-gr">Mental recovery</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">10:35–<br>11:00</div></div><div class="ab" style="background:var(--c-free)"></div><div class="bc">
+  <div class="bt">Free time + quick maintenance rotation</div>
+  <div class="bd">20 min: zero agenda, anything goes. 5 min: daily rotation — Mon: tidy, Tue: laundry, Wed: dog groom check, Thu: kitchen + bathroom, Fri: clear email + desk reset. Dog water and bed check.</div>
+  <div class="tags"><span class="tag tag-gr">Pressure valve</span><span class="tag tag-pk">Dog night check</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">11:00–<br>11:30</div></div><div class="ab" style="background:var(--c-mind)"></div><div class="bc">
+  <div class="bt">Wind-down — sleep engineering (30 min)</div>
+  <div class="bd">All screens off. Blue-light glasses if needed. Dim lights. 10 min stretch: hip flexors, hamstrings, chest opener. Write tomorrow's top 3 tasks. Room to 18°C. This 30 minutes determines the quality of your 6 hours more than anything else.</div>
+  <div class="tags"><span class="tag tag-t">Melatonin signal</span><span class="tag tag-p">HGH prep</span><span class="tag tag-b">Memory consolidation</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">11:30 PM</div></div><div class="ab" style="background:var(--c-phys)"></div><div class="bc">
+  <div class="bt">Sleep — the highest performance drug available</div>
+  <div class="bd">Dark, 18°C, phone in another room. HGH peaks in the first 2 hours. Memory consolidates in the final 2 hours. Every hour of quality sleep returns more than any supplement or productivity system. Protect it absolutely.</div>
+  <div class="tags"><span class="tag tag-p">HGH ↑</span><span class="tag tag-b">Memory consolidation</span><span class="tag tag-t">Cellular repair</span></div>
+</div></div>
+
+</div><!-- timeline -->
+
+<div class="maint-wrap">
+  <div class="maint-title">Weekday Maintenance Rotation — 10 min per night</div>
+  <div class="maint-grid">
+    <div class="maint-item"><div class="maint-day">Monday</div><div class="maint-task">Tidy living spaces + trash</div></div>
+    <div class="maint-item"><div class="maint-day">Tuesday</div><div class="maint-task">Laundry — start + fold</div></div>
+    <div class="maint-item"><div class="maint-day">Wednesday</div><div class="maint-task">Dog brush + ears + paw check</div></div>
+    <div class="maint-item"><div class="maint-day">Thursday</div><div class="maint-task">Kitchen + bathroom wipe</div></div>
+    <div class="maint-item"><div class="maint-day">Friday</div><div class="maint-task">Clear email + desk reset</div></div>
+    <div class="maint-item"><div class="maint-day">Sat – Sun</div><div class="maint-task">Deep maintenance (see tabs)</div></div>
+  </div>
+</div>
+
+<div class="note"><strong>The honest reality:</strong> The 3.5 hours between 8 PM and 11:30 PM are the second most valuable window of your day. Most people waste them on passive consumption. You're using them to build wealth, build skill, recover properly, and still have genuine leisure time. The difference over a year is enormous.</div>
+</div><!-- wd -->
+
+<!-- SATURDAY -->
+<div id="sat" class="day-view">
+<div class="sleep-bar">
+  <span class="sleep-icon">🌙</span>
+  <div class="sleep-text"><strong>Sleep Cycle:</strong> 11:30 PM → 6:00 AM · 6.5 hrs · Saturday is your most powerful day — it determines how much you compound over a full year.</div>
+</div>
+
+<div class="sec-label">Morning — Extended Power Protocol</div>
+<div class="timeline">
+
+<div class="block"><div class="tc"><div class="tt">6:00 AM</div></div><div class="ab" style="background:var(--c-phys)"></div><div class="bc">
+  <div class="bt">Wake + hydrate — same ritual, always</div>
+  <div class="bd">500ml water + salt + lemon. Consistency is the mechanism. The body performs at its highest when rituals are identical regardless of the day.</div>
+  <div class="tags"><span class="tag tag-t">Circadian consistency</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">6:05–<br>6:25</div></div><div class="ab" style="background:var(--c-dog)"></div><div class="bc">
+  <div class="bt">Dog — longer morning walk (20 min)</div>
+  <div class="bd">Slower than weekdays. Let the dog explore fully. No earphones. Full presence. Notice things you rush past during the week. This is grounding, not a chore.</div>
+  <div class="tags"><span class="tag tag-pk">Dog care</span><span class="tag tag-t">Circadian anchor</span><span class="tag tag-p">Grounding</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">6:25–<br>7:55</div></div><div class="ab" style="background:var(--c-phys)"></div><div class="bc">
+  <div class="bt">Extended workout — 90 min</div>
+  <div class="bd">Full body compound session or long outdoor run/cycle. Get outside if possible. Natural terrain activates stabilisers and boosts mood beyond gym equivalents. This is the session that makes your weekday training feel effortless.</div>
+  <div class="tags"><span class="tag tag-p">Testosterone ↑</span><span class="tag tag-t">BDNF surge</span><span class="tag tag-g">Mitochondrial growth</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">7:55–<br>8:15</div></div><div class="ab" style="background:var(--c-ent)"></div><div class="bc">
+  <div class="bt">Cold shower — extended 5 min + full grooming</div>
+  <div class="bd">Longer cold today — push to 5 min if you can. No rush on grooming. Your one morning to feel completely pulled together without a clock running against you.</div>
+  <div class="tags"><span class="tag tag-p">Norepinephrine ↑</span><span class="tag tag-r">Mental fortitude</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">8:15–<br>9:00</div></div><div class="ab" style="background:var(--c-mind)"></div><div class="bc">
+  <div class="bt">Deep meditation + long-form journal (45 min)</div>
+  <div class="bd">30 min meditation — go deeper than weekdays. 15 min long-form journal: Where am I vs where I want to be? What pattern keeps repeating? What am I avoiding? What would my future self tell me right now?</div>
+  <div class="tags"><span class="tag tag-t">Self-awareness ↑</span><span class="tag tag-b">Strategic clarity</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">9:00–<br>10:00</div></div><div class="ab" style="background:var(--c-nutr)"></div><div class="bc">
+  <div class="bt">Slow breakfast — cook, no screens, full hour</div>
+  <div class="bd">Cook something you enjoy. Eat slowly without distraction. One hour, no agenda, no optimisation. Your one relaxed morning meal of the week. A relaxed nervous system absorbs nutrients better too.</div>
+  <div class="tags"><span class="tag tag-g">Parasympathetic activation</span><span class="tag tag-t">Cortisol ↓</span></div>
+</div></div>
+
+</div>
+
+<div class="sec-label">Core Day — Wealth, Growth and Real Life</div>
+<div class="timeline">
+
+<div class="block"><div class="tc"><div class="tt">10:00–<br>12:00</div></div><div class="ab" style="background:var(--c-fin)"></div><div class="bc">
+  <div class="bt">Income project — 2 hrs deep work</div>
+  <div class="bd">Side income, business, freelance, content, investing research. Full focus, zero interruption. This is how weekday salaries eventually become optional. Treat this like a board meeting — because it is one.</div>
+  <div class="tags"><span class="tag tag-a">Wealth compounding</span><span class="tag tag-b">High-value output</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">12:00–<br>1:00</div></div><div class="ab" style="background:var(--c-learn)"></div><div class="bc">
+  <div class="bt">Deep learning — course or heavy book (1 hr)</div>
+  <div class="bd">Online course, heavy book chapters, or masterclass. Saturday learning is the raw material weekdays consume. One serious skill per month, compounded over 5 years, makes you genuinely dangerous in your field.</div>
+  <div class="tags"><span class="tag tag-b">Skill compounding</span><span class="tag tag-p">Neural architecture</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">1:00–<br>2:00</div></div><div class="ab" style="background:var(--c-fin)"></div><div class="bc">
+  <div class="bt">Weekly finance audit — full 1 hour</div>
+  <div class="bd">Spend vs budget. Investment portfolio. Side income tracking. Read one chapter of a finance book. Know your exact net worth. Most people outsource this thinking and pay the price their whole lives.</div>
+  <div class="tags"><span class="tag tag-a">Net worth review</span><span class="tag tag-b">Financial intelligence</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">2:00–<br>3:00</div></div><div class="ab" style="background:var(--c-nutr)"></div><div class="bc">
+  <div class="bt">Lunch + real social connection</div>
+  <div class="bd">Go out or host someone. Meet a friend, mentor, or person worth knowing. People with strong social networks consistently outperform isolators by every measure — health, wealth, longevity, and happiness.</div>
+  <div class="tags"><span class="tag tag-t">Oxytocin ↑</span><span class="tag tag-gr">Network compounding</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">3:00–<br>5:00</div></div><div class="ab" style="background:var(--c-free)"></div><div class="bc">
+  <div class="bt">Maintenance block — 2 full hours</div>
+  <div class="bd">Deep clean house, car/bike wash, dog full grooming (bath, nails, ears), laundry + ironing, repairs, errands. Rotate focus each Saturday. Your space reflects and reinforces your standards.</div>
+  <div class="tags"><span class="tag tag-pk">Dog full grooming</span><span class="tag tag-gr">Environment control</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">5:00–<br>6:30</div></div><div class="ab" style="background:var(--c-nutr)"></div><div class="bc">
+  <div class="bt">Meal prep for the full week — 90 min</div>
+  <div class="bd">Batch cook proteins, grains, and roasted vegetables. Pack in containers. This single Saturday habit removes 80% of your nutrition decisions under pressure all week. Your future weekday self will thank you every single day.</div>
+  <div class="tags"><span class="tag tag-g">5-day nutrition locked</span><span class="tag tag-b">Decision fatigue ↓</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">6:30–<br>7:00</div></div><div class="ab" style="background:var(--c-dog)"></div><div class="bc">
+  <div class="bt">Dog — evening walk (30 min)</div>
+  <div class="bd">Both of you have earned this after a full day. Let the dog run if you can. Evening sunlight and cortisol regulation in one walk.</div>
+  <div class="tags"><span class="tag tag-pk">Dog care</span><span class="tag tag-t">Evening cortisol reset</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">7:00–<br>8:00</div></div><div class="ab" style="background:var(--c-ent)"></div><div class="bc">
+  <div class="bt">Entertainment — full guilt-free hour</div>
+  <div class="bd">TV, movie, gaming, social media, calls. Saturday earns the most entertainment of the week. Completely unrestricted. This is part of the system, not an exception to it.</div>
+  <div class="tags"><span class="tag tag-r">Full recovery mode</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">8:00–<br>9:00</div></div><div class="ab" style="background:var(--c-free)"></div><div class="bc">
+  <div class="bt">Weekly review + next week planning (1 hr)</div>
+  <div class="bd">Score the week honestly. What compounded? What was noise? What pattern keeps appearing? Set 3 signal anchors for next week. Adjust the system — don't just log it, iterate it.</div>
+  <div class="tags"><span class="tag tag-gr">System refinement</span><span class="tag tag-b">Strategic clarity</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">9:00–<br>11:30</div></div><div class="ab" style="background:var(--c-free)"></div><div class="bc">
+  <div class="bt">Free time + social + wind-down</div>
+  <div class="bd">2.5 hours completely yours. Dinner, friends, calls, leisure. Wind-down ritual at 11:00 — consistent even on Saturday. Your Sunday performance starts now.</div>
+  <div class="tags"><span class="tag tag-gr">Full freedom</span><span class="tag tag-t">Parasympathetic wind-down</span></div>
+</div></div>
+
+</div>
+</div><!-- sat -->
+
+<!-- SUNDAY -->
+<div id="sun" class="day-view">
+<div class="sleep-bar">
+  <span class="sleep-icon">🌙</span>
+  <div class="sleep-text"><strong>Sleep Cycle:</strong> 11:30 PM → 7:00 AM · 7.5 hrs · Longest sleep of the week. Sunday's quality directly determines Monday through Friday's output.</div>
+</div>
+
+<div class="sec-label">Morning — Slow, Intentional, No Agenda</div>
+<div class="timeline">
+
+<div class="block"><div class="tc"><div class="tt">7:00 AM</div></div><div class="ab" style="background:var(--c-phys)"></div><div class="bc">
+  <div class="bt">Natural wake — no alarm if your body allows</div>
+  <div class="bd">Let your body surface on its own. Water. Open windows. 10 breaths of fresh air. Five minutes of pure stillness — no plan, no agenda, just existing. You rarely get mornings like this. Don't rush past them.</div>
+  <div class="tags"><span class="tag tag-t">Natural cortisol rise</span><span class="tag tag-p">Full recovery signal</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">7:05–<br>7:25</div></div><div class="ab" style="background:var(--c-dog)"></div><div class="bc">
+  <div class="bt">Dog — long slow morning walk (20 min)</div>
+  <div class="bd">No earphones. Let the dog sniff everything. Notice sounds, light, temperature. This is sensory presence practice — not productivity, not optimisation. This is you, fully alive.</div>
+  <div class="tags"><span class="tag tag-pk">Dog care</span><span class="tag tag-t">Mindful presence</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">7:25–<br>7:55</div></div><div class="ab" style="background:var(--c-phys)"></div><div class="bc">
+  <div class="bt">Yoga + mobility + full stretch (30 min)</div>
+  <div class="bd">Not a workout — active recovery. Focus on hip flexors, thoracic spine, hamstrings, shoulders, ankles. Mobility is what keeps you training hard at 50. Every Sunday stretch session is an investment in the next 20 years.</div>
+  <div class="tags"><span class="tag tag-p">Injury prevention</span><span class="tag tag-t">Parasympathetic activation</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">7:55–<br>9:00</div></div><div class="ab" style="background:var(--c-mind)"></div><div class="bc">
+  <div class="bt">Extended meditation + visualisation (65 min)</div>
+  <div class="bd">45 min deep meditation. 20 min vivid visualisation: feel yourself 3 years forward — what does it look, smell, feel like? Who is around you? Emotion drives behaviour far more than logic. This is how identity actually shifts.</div>
+  <div class="tags"><span class="tag tag-t">Identity architecture</span><span class="tag tag-b">Neuroplasticity trigger</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">9:00–<br>10:30</div></div><div class="ab" style="background:var(--c-nutr)"></div><div class="bc">
+  <div class="bt">Slow breakfast — cook and eat unhurried</div>
+  <div class="bd">No deadline. Cook something you enjoy. If someone is with you, eat together without phones. Eat slowly, taste everything. Recovery nutrition and mental decompression in one. Rarer and more valuable than most people realise.</div>
+  <div class="tags"><span class="tag tag-g">Recovery nutrition</span><span class="tag tag-t">Full presence</span></div>
+</div></div>
+
+</div>
+
+<div class="sec-label">Midday & Afternoon — Rest, People, Nature</div>
+<div class="timeline">
+
+<div class="block"><div class="tc"><div class="tt">10:30–<br>12:30</div></div><div class="ab" style="background:var(--c-dog)"></div><div class="bc">
+  <div class="bt">Nature + long dog walk — 2 full hours</div>
+  <div class="bd">Park, trail, beach, anywhere green. Long walk with your dog. No earphones for at least 60 min. Nature reduces cortisol, boosts serotonin, and restores directed attention — things no app can replicate. Weekly medicine.</div>
+  <div class="tags"><span class="tag tag-pk">Dog care</span><span class="tag tag-t">Serotonin ↑</span><span class="tag tag-g">Cortisol ↓</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">12:30–<br>2:30</div></div><div class="ab" style="background:var(--c-ent)"></div><div class="bc">
+  <div class="bt">Family + deep relationships + lunch</div>
+  <div class="bd">Completely uninterrupted time with people who matter. Shared meal, phones off. The Harvard Study of Adult Development found quality of relationships is the single strongest predictor of health, happiness, and longevity. More than income. More than fitness.</div>
+  <div class="tags"><span class="tag tag-t">Oxytocin ↑</span><span class="tag tag-p">Longevity marker #1</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">2:30–<br>4:00</div></div><div class="ab" style="background:var(--c-free)"></div><div class="bc">
+  <div class="bt">Rest + free time — total freedom (90 min)</div>
+  <div class="bd">Nap 20–90 min if your body asks. Or do absolutely anything: hobby, gaming, creative project, random rabbit hole. Zero productivity pressure. Recovery is performance — not its opposite.</div>
+  <div class="tags"><span class="tag tag-p">Adenosine clearance</span><span class="tag tag-t">Creative recharge</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">4:00–<br>5:00</div></div><div class="ab" style="background:var(--c-ent)"></div><div class="bc">
+  <div class="bt">Entertainment — full guilt-free hour</div>
+  <div class="bd">Show, movie, music, social calls. Watch something completely pointless if you want. Mental health requires genuine leisure, not optimised leisure. This is yours completely.</div>
+  <div class="tags"><span class="tag tag-r">Dopamine restoration</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">5:00–<br>6:00</div></div><div class="ab" style="background:var(--c-free)"></div><div class="bc">
+  <div class="bt">Week preparation + maintenance catch-up</div>
+  <div class="bd">30 min: lay out 5 days of clothes, pack bag, confirm Monday calendar, review 90-day goal. 30 min: anything missed in maintenance rotation. The week belongs to those who prepared on Sunday.</div>
+  <div class="tags"><span class="tag tag-gr">Friction removal</span><span class="tag tag-b">Monday advantage</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">6:00–<br>6:30</div></div><div class="ab" style="background:var(--c-dog)"></div><div class="bc">
+  <div class="bt">Dog — evening walk (30 min)</div>
+  <div class="bd">Your last fresh air before the week. Let the dog run. Slow your breathing. This is your Sunday evening cortisol reset and final mental preparation for what starts tomorrow.</div>
+  <div class="tags"><span class="tag tag-pk">Dog care</span><span class="tag tag-t">Cortisol ↓</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">6:30–<br>8:00</div></div><div class="ab" style="background:var(--c-nutr)"></div><div class="bc">
+  <div class="bt">Dinner + meaningful connection</div>
+  <div class="bd">Shared meal if possible. Phones off the table. Conversation that goes somewhere. Sunday dinner sets the emotional tone for the entire week. How you close Sunday is how you open Monday.</div>
+  <div class="tags"><span class="tag tag-t">Emotional reset</span><span class="tag tag-g">Recovery nutrition</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">8:00–<br>9:30</div></div><div class="ab" style="background:var(--c-learn)"></div><div class="bc">
+  <div class="bt">Inspired learning + week intention setting</div>
+  <div class="bd">Biography, documentary, or talk from someone you genuinely admire — not a course, inspiration. Then 20 min: who will you BE this week? Not what will you do. Who will you be? Set that identity anchor before the week arrives.</div>
+  <div class="tags"><span class="tag tag-b">Identity anchor</span><span class="tag tag-t">Motivation priming</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">9:30–<br>11:00</div></div><div class="ab" style="background:var(--c-ent)"></div><div class="bc">
+  <div class="bt">Entertainment + social calls (90 min)</div>
+  <div class="bd">Wind down with things you love. Catch up with people who energise you. Low-energy and warm. Let the week go. Sunday has done its full job — the reset is complete.</div>
+  <div class="tags"><span class="tag tag-r">Full decompression</span><span class="tag tag-t">Social warmth</span></div>
+</div></div>
+
+<div class="block"><div class="tc"><div class="tt">11:00–<br>11:30</div></div><div class="ab" style="background:var(--c-mind)"></div><div class="bc">
+  <div class="bt">Wind-down + sleep engineering</div>
+  <div class="bd">Same ritual. Always. Dim lights, no screens, stretch, tomorrow's anchors written. Sunday sleep is the most important sleep of the week. Monday's performance was decided right here.</div>
+  <div class="tags"><span class="tag tag-t">Melatonin signal</span><span class="tag tag-p">HGH prep</span></div>
+</div></div>
+
+</div>
+</div><!-- sun -->
+
+<!-- THE STACK -->
+<div id="stk" class="day-view">
+
+<div class="stack-sec">Training Split — What to Do Each Day</div>
+<div class="split-grid">
+  <div class="split-day"><div class="sday-name">Mon</div><div class="sday-type" style="color:var(--c-phys)">Push</div><div class="sday-desc">Bench, OHP, laterals, tricep dips</div></div>
+  <div class="split-day"><div class="sday-name">Tue</div><div class="sday-type" style="color:var(--c-mind)">Zone 2</div><div class="sday-desc">45 min at 65% max HR</div></div>
+  <div class="split-day"><div class="sday-name">Wed</div><div class="sday-type" style="color:var(--c-phys)">Pull</div><div class="sday-desc">Deadlift, rows, pull-ups</div></div>
+  <div class="split-day"><div class="sday-name">Thu</div><div class="sday-type" style="color:var(--c-ent)">HIIT</div><div class="sday-desc">8×30s sprint + 15 min core</div></div>
+  <div class="split-day"><div class="sday-name">Fri</div><div class="sday-type" style="color:var(--c-phys)">Legs</div><div class="sday-desc">Squats, RDL, lunges, calves</div></div>
+  <div class="split-day"><div class="sday-name">Sat</div><div class="sday-type" style="color:var(--c-nutr)">Full</div><div class="sday-desc">Full body or 10km+ run</div></div>
+  <div class="split-day"><div class="sday-name">Sun</div><div class="sday-type" style="color:var(--c-mind)">Rest</div><div class="sday-desc">Yoga + mobility only</div></div>
+</div>
+
+<div class="stack-sec">Supplement Protocol — Evidence-Based Only</div>
+<div class="stack-grid">
+  <div class="stack-card">
+    <div class="sc-title">☀️ Morning (with breakfast)</div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-phys)"></div><div><div class="sc-name">Creatine monohydrate — 5g</div><div class="sc-sub">Most researched supplement. Strength ↑, power ↑, brain performance ↑. Take daily without cycling.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-fin)"></div><div><div class="sc-name">Vitamin D3 — 5000 IU + K2 100mcg</div><div class="sc-sub">85% of people are deficient. Testosterone, immunity, mood, bone density all depend on D3.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-learn)"></div><div><div class="sc-name">Omega-3 (EPA + DHA) — 2g</div><div class="sc-sub">Anti-inflammatory. Brain structure, heart health, joint recovery. Take with a fatty meal.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-nutr)"></div><div><div class="sc-name">Zinc — 15mg</div><div class="sc-sub">Critical for testosterone production and immune function. Take with food.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-ent)"></div><div><div class="sc-name">Vitamin C — 500mg</div><div class="sc-sub">Cortisol buffering, collagen synthesis, immune support. Morning only.</div></div></div>
+  </div>
+  <div class="stack-card">
+    <div class="sc-title">🌙 Evening (with dinner)</div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-phys)"></div><div><div class="sc-name">Magnesium glycinate — 400mg</div><div class="sc-sub">The mineral of sleep and recovery. Reduces cortisol, improves deep sleep, reduces soreness. Non-optional.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-mind)"></div><div><div class="sc-name">Ashwagandha KSM-66 — 600mg</div><div class="sc-sub">Cortisol ↓30%, testosterone ↑17%, anxiety ↓. Take consistently for 8+ weeks. Do not skip.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-learn)"></div><div><div class="sc-name">L-Theanine — 200mg (optional)</div><div class="sc-sub">Calms without sedating. Reduces sleep latency. Pairs with wind-down ritual perfectly.</div></div></div>
+  </div>
+</div>
+
+<div class="stack-sec">Nutrition Framework</div>
+<div class="rule-grid">
+  <div class="rule-card"><div class="rule-icon">🥩</div><div class="rule-title">Protein target</div><div class="rule-body">2g per kg of bodyweight daily. Spread across 3–4 meals. Never skip protein.</div></div>
+  <div class="rule-card"><div class="rule-icon">💧</div><div class="rule-title">Hydration</div><div class="rule-body">3–4L daily. 1% dehydration = 20% drop in cognitive performance. Green tea after 1 PM.</div></div>
+  <div class="rule-card"><div class="rule-icon">⏰</div><div class="rule-title">Eating window</div><div class="rule-body">Eat within 1 hr of waking. Stop 3 hrs before sleep. 10–12 hr window.</div></div>
+  <div class="rule-card"><div class="rule-icon">🚫</div><div class="rule-title">Zero alcohol</div><div class="rule-body">Destroys REM sleep, suppresses testosterone by 23%, increases cortisol. No alcohol weekdays.</div></div>
+  <div class="rule-card"><div class="rule-icon">🥦</div><div class="rule-title">Food quality</div><div class="rule-body">Whole foods only: meat, fish, eggs, vegetables, fruit, nuts, oats, rice.</div></div>
+  <div class="rule-card"><div class="rule-icon">☕</div><div class="rule-title">Caffeine rules</div><div class="rule-body">No caffeine first 90 min after waking. Hard cutoff at 1 PM. Never compensate for poor sleep.</div></div>
+</div>
+
+<div class="stack-sec">Biohacking Protocols</div>
+<div class="stack-grid">
+  <div class="stack-card">
+    <div class="sc-title">❄️ Daily</div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-learn)"></div><div><div class="sc-name">Cold shower — 3 min minimum</div><div class="sc-sub">Norepinephrine ↑300%, dopamine ↑250% lasting hours. The resistance is the benefit.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-fin)"></div><div><div class="sc-name">Morning sunlight — first 30 min</div><div class="sc-sub">Sets cortisol peak and anchors melatonin rhythm for the night. No sunglasses at first.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-mind)"></div><div><div class="sc-name">Nasal breathing — always</div><div class="sc-sub">Produces nitric oxide, oxygenates cells better, activates parasympathetic system.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-phys)"></div><div><div class="sc-name">Grounding — barefoot on grass</div><div class="sc-sub">Reduces inflammation, improves sleep quality. Free, during morning dog walk.</div></div></div>
+  </div>
+  <div class="stack-card">
+    <div class="sc-title">🔥 Weekly (Saturday)</div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-ent)"></div><div><div class="sc-name">Sauna — 20 min at 80°C+</div><div class="sc-sub">HGH release, cardiovascular adaptation, longevity markers. 2–4x/week if accessible.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-learn)"></div><div><div class="sc-name">HRV tracking (Oura/Whoop)</div><div class="sc-sub">Tells you real recovery status before you feel symptoms. Train smarter, not just harder.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-nutr)"></div><div><div class="sc-name">NSDR / Yoga Nidra — 20 min</div><div class="sc-sub">Restores dopamine baseline. 20 min = benefit of 90 min nap. Free on YouTube.</div></div></div>
+    <div class="sc-item"><div class="sc-dot" style="background:var(--c-mind)"></div><div><div class="sc-name">Digital detox — 2 hrs (Sunday nature)</div><div class="sc-sub">No phone during nature walk. Restores directed attention for the entire week ahead.</div></div></div>
+  </div>
+</div>
+
+<div class="note"><strong>The compounding truth:</strong> None of these protocols are secrets. The 1% do them consistently for 2, 3, 5 years — not perfectly, but persistently. You won't feel superhuman in week 1. You will feel it at month 3. You will be it by year 2. The distance between who you are and who you want to become is not talent — it is <em>system and time.</em> You now have the system.</div>
+
+</div><!-- stk -->
+</div><!-- page-content -->
+
+<footer>
+  Superhuman Daily OS &nbsp;·&nbsp; Built with Claude &nbsp;·&nbsp; Your system. Your rules. Your life.<br>
+  <span style="opacity:0.6;font-size:10px;margin-top:4px;display:block">Tip: On Android, tap ⋮ in Chrome and choose "Add to Home Screen" to install this app.</span>
+</footer>
+
+<script>
+/* ── TABS ─── */
+function show(id,el){
+  document.querySelectorAll('.day-view').forEach(d=>d.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  el.classList.add('active');
+  window.scrollTo({top:document.querySelector('.tab-nav').offsetTop-10,behavior:'smooth'});
+}
+
+/* ── THEME ─── */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';
+  document.getElementById('meta-theme').content=t==='dark'?'#09090F':'#F4F3FF';
+  try{localStorage.setItem('theme',t)}catch(e){}
+}
+function toggleTheme(){
+  applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+}
+(function(){
+  var saved;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  applyTheme(saved||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));
+})();
+
+/* ── PWA MANIFEST ─── */
+(function(){
+  var iconSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="%237B73F5"/><text x="256" y="360" text-anchor="middle" font-size="320" font-family="Georgia,serif" fill="white" font-weight="bold">S</text></svg>';
+  var manifest={
+    name:'Superhuman Daily OS',short_name:'Superhuman OS',
+    description:'Your 24-hour blueprint for the 1%',
+    start_url:'.',display:'standalone',orientation:'portrait',
+    background_color:'#09090F',theme_color:'#7B73F5',
+    categories:['health','productivity','lifestyle'],
+    icons:[{src:'data:image/svg+xml,'+iconSvg,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]
+  };
+  try{
+    var blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+    var link=document.createElement('link');
+    link.rel='manifest';
+    link.href=URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  }catch(e){}
+})();
+
+/* ── SERVICE WORKER ─── */
+if('serviceWorker' in navigator){
+  try{
+    var swCode=[
+      'var CACHE="superhuman-v1";',
+      'self.addEventListener("install",function(e){self.skipWaiting();});',
+      'self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim());});',
+      'self.addEventListener("fetch",function(e){',
+      '  e.respondWith(caches.match(e.request).then(function(r){',
+      '    return r||fetch(e.request).then(function(res){',
+      '      var clone=res.clone();',
+      '      caches.open(CACHE).then(function(c){c.put(e.request,clone);});',
+      '      return res;',
+      '    }).catch(function(){return caches.match(e.request);});',
+      '  }));',
+      '});'
+    ].join('');
+    var swBlob=new Blob([swCode],{type:'text/javascript'});
+    var swUrl=URL.createObjectURL(swBlob);
+    navigator.serviceWorker.register(swUrl).catch(function(){});
+  }catch(e){}
+}
+
+/* ── INSTALL PROMPT ─── */
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  var btn=document.getElementById('install-btn');
+  btn.style.display='flex';
+});
+function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){
+      deferredPrompt=null;
+      document.getElementById('install-btn').style.display='none';
+    });
+  }
+}
+window.addEventListener('appinstalled',function(){
+  document.getElementById('install-btn').style.display='none';
+});
+</script>
+</body>
+</html>
